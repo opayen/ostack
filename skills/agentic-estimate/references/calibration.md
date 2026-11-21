@@ -29,7 +29,9 @@ Active agent time = sum of the gaps between consecutive events, classified by
 the event that ends the gap:
 
 - a tool result: the agent was running a command (tests, build, local
-  checks). Count it fully, up to 60 minutes;
+  checks). Count it fully, up to 60 minutes, but use the command's own
+  duration when the transcript records it: the gap may include a wait for
+  the user to approve the command;
 - any other agent event: count it when shorter than 10 minutes;
 - a user message: the agent was waiting for the user. Exclude it.
 
