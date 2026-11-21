@@ -25,10 +25,19 @@ session transcripts when available:
   each event has `timestamp`, `gitBranch` and `type`).
 - Codex: `~/.codex/sessions/` (JSONL rollouts).
 
-Active agent time = sum of gaps between consecutive events that are shorter
-than 10 minutes and do not end with a user message. Count user messages as a
-proxy for attention. Match sessions to PRs by branch name. Sessions that
-produce several PRs give an average per PR.
+Active agent time = sum of the gaps between consecutive events, classified by
+the event that ends the gap:
+
+- a tool result: the agent was running a command (tests, build, local
+  checks). Count it fully, up to 60 minutes;
+- any other agent event: count it when shorter than 10 minutes;
+- a user message: the agent was waiting for the user. Exclude it.
+
+Commands that only watch remote work (polling CI, waiting for a deploy) are
+waits, not agent time: subtract them when they are visible, otherwise note
+that the figures may include them. Count user messages as a proxy for
+attention. Match sessions to PRs by branch name. Sessions that produce several
+PRs give an average per PR.
 
 Without transcripts, fall back to first commit → PR opened, and say the
 profile is approximate.
@@ -38,6 +47,8 @@ profile is approximate.
 Group single-PR sessions by size (lines changed, files) and nature (fix,
 feature, infrastructure). For each class keep two or three real examples with
 links, their agent time and user messages. Note medians, not extremes.
+Record shared capacity limits too (concurrent heavy checks per machine, CI
+runner concurrency): they shape elapsed time.
 
 ## 4. Write the profile
 

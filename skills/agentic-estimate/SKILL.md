@@ -29,10 +29,14 @@ skill replaces them.
    repeated heavy checks). Confidence as high, medium or low, with the reason
    when not high.
 4. **Anchor on the profile's reference tasks, not intuition.** Pick the
-   closest reference and adjust; say which one when it helps.
+   closest reference and adjust; say which one when it helps. Reference
+   links and titles may be private: in text meant for anyone other than
+   the user (public issues, client messages), describe the reference
+   generically.
 5. **Out of scope: billing.** Hours billed to a client, invoices and quotes
    are a commercial decision. Leave them as they are. When a workflow shows
-   both, label the agentic estimate as internal.
+   both, label the agentic estimate as internal and never let it feed a
+   quote or an invoice.
 
 ## Profile
 
@@ -61,9 +65,11 @@ an existing profile; propose additions instead.
    the agent are not the user's time.
 4. **List the waits** as events: "1 CI run (~15 min)", "Stage deploy",
    "client answer". Do not convert them into effort.
-5. **Account for parallelism**: independent items can run in parallel
-   sessions. The elapsed time of a batch follows its longest chain and the
-   user's attention, not the sum of agent times.
+5. **Account for parallelism and shared capacity**: independent items can
+   run in parallel sessions. The elapsed time of a batch follows its longest
+   chain, the user's attention and shared limits from the profile
+   (concurrent heavy checks, CI runners, required observation periods), not
+   the sum of agent times.
 6. **Sanity check**: if the total reads like human planning (days for a
    handful of PRs), you anchored on the wrong unit. Redo step 2.
 
@@ -73,8 +79,8 @@ One line per item, in the conversation's language:
 
 `Agent ~45 min · You ~10 min (decide observe vs block) · Waits: 1 CI run · Quota S · Confidence medium (hook behaviour on Codex unknown)`
 
-Then a total: agent time, user time, waits, and the elapsed time if items run
-in parallel. In a table, use the columns Agent, You, Waits, Quota and
+Then a total: agent time, user time, waits, overall quota, overall confidence,
+and the elapsed time if items run in parallel. In a table, use the columns Agent, You, Waits, Quota and
 Confidence; never a single "Effort" column in days.
 
 ## Defaults without a profile
