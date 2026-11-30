@@ -11,6 +11,15 @@ and any agent that reads `SKILL.md`).
 
 ## Install
 
+Claude Code plugin (also works in cloud sessions once added to your
+claude.ai account at claude.ai/customize/plugins):
+
+```
+/plugin install ostack --marketplace opayen/ostack
+```
+
+Any agent that reads `SKILL.md`:
+
 ```bash
 npx skills add opayen/ostack -g
 ```

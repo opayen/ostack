@@ -1,0 +1,13 @@
+{
+  "name": "ostack",
+  "owner": { "name": "Olivier Payen" },
+  "description": "Skills for working with frontier AI coding agents.",
+  "plugins": [
+    {
+      "name": "ostack",
+      "source": "./",
+      "description": "Skills for working with frontier AI coding agents, such as agentic-estimate.",
+      "category": "productivity"
+    }
+  ]
+}

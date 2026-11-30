@@ -1,0 +1,9 @@
+{
+  "name": "ostack",
+  "version": "0.1.0",
+  "description": "Skills for working with frontier AI coding agents, such as agentic-estimate (effort estimates in agent time, human attention and waits).",
+  "author": { "name": "Olivier Payen" },
+  "repository": "https://github.com/opayen/ostack",
+  "license": "MIT",
+  "keywords": ["estimation", "agents", "skills"]
+}
